@@ -11,7 +11,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
   header{background:linear-gradient(135deg,var(--navy),#1f3b73);color:#fff;padding:28px 20px 60px;text-align:center}
-  .logo{width:64px;height:64px;border-radius:18px;background:var(--gold);color:var(--navy);display:grid;place-items:center;margin:0 auto 12px;font-weight:800;font-size:22px}
+  .logo{display:block;width:120px;height:auto;border-radius:16px;background:#fff;padding:6px;margin:0 auto 12px}
   header h1{font-size:1.6rem}
   header p{opacity:.85;font-size:.92rem;margin-top:4px}
   main{max-width:600px;margin:-40px auto 0;padding:0 16px 40px}
@@ -67,7 +67,7 @@
 <body>
 
 <header>
-  <div class="logo">CDH</div>
+  <img class="logo" src="logo.png" alt="Computer Da Hausa logo">
   <h1>CDH Digital Tech Hub</h1>
   <p>Digital Services • Printing • Digital Skills Training</p>
 </header>
@@ -107,14 +107,14 @@ const PURPOSE = ["School","Business","Seminar","Religious / Event","Personal","O
 /* delivery: "fixed" not used – fee depends on location */
 const SERVICES = {
   typing:{ic:"⌨️",name:"Typing & Document Preparation",short:"English, Hausa & Arabic",price:"From ₦150/page",
-    detail:"English & Hausa: ₦150/page\nArabic with Tashkeel: ₦250/page\nNo content? We source it: +₦100/page",
+    detail:"English, Hausa & Arabic (without Tashkeel): ₦150/page\nArabic with Tashkeel: ₦250/page\nNo content? We source it: +₦100/page",
     fields:[
       {id:"what",label:"What do you want typed?",type:"chips",options:["Exam Questions","Project / Research","Book / Handout","Letter / Official Document","Other"],req:true},
       {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
-      {id:"lang",label:"Language",type:"chips",options:["English","Hausa","Arabic (with Tashkeel)"],req:true},
+      {id:"lang",label:"Language",type:"chips",options:["English","Hausa","Arabic (without Tashkeel)","Arabic (with Tashkeel)"],req:true},
       {id:"content",label:"Do you have the content?",type:"chips",options:["Yes, I have it","No, source it for me (+₦100/page)"],req:true},
       {id:"qty",label:"Number of pages (estimate)",type:"number",unit:"Pages"}],
-    est:s=>s.lang&&s.content?(+s.qty)*((s.lang.startsWith("Arabic")?250:150)+(s.content.startsWith("No")?100:0)):null},
+    est:s=>s.lang&&s.content?(+s.qty)*((s.lang==="Arabic (with Tashkeel)"?250:150)+(s.content.startsWith("No")?100:0)):null},
   convert:{ic:"🔄",name:"Document Formatting & Conversion",short:"Word↔PDF, PDF→image, text→image",price:"₦100/page",detail:"₦100 per page",
     fields:[
       {id:"what",label:"What do you need?",type:"chips",options:["Word → PDF","PDF → Word","PDF → Image","Text → Image","Formatting","Other"],req:true},
