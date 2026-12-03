@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDH Digital Tech Hub – Digital Services, Printing & Training</title>
+<meta name="description" content="CDH Digital Tech Hub – typing, design, video, printing and digital skills training. Order on WhatsApp.">
+<meta name="theme-color" content="#14213d">
+<style>
+  :root{--navy:#14213d;--teal:#0f8b8d;--gold:#f2a541;--bg:#f5f7fb;--card:#fff;--line:#e2e7f0;--muted:#667085;--ink:#101828;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:linear-gradient(135deg,var(--navy),#1f3b73);color:#fff;padding:28px 20px 60px;text-align:center}
+  .logo{width:64px;height:64px;border-radius:18px;background:var(--gold);color:var(--navy);display:grid;place-items:center;margin:0 auto 12px;font-weight:800;font-size:22px}
+  header h1{font-size:1.6rem}
+  header p{opacity:.85;font-size:.92rem;margin-top:4px}
+  main{max-width:600px;margin:-40px auto 0;padding:0 16px 40px}
+  .intro{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 4px 18px rgba(0,0,0,.06);font-size:.9rem;color:var(--muted);margin-bottom:14px}
+  .intro b{color:var(--ink)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+  .tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.88rem;cursor:pointer;white-space:nowrap}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  section{margin-top:14px}
+  h2{font-size:1.05rem;color:var(--navy);margin:16px 4px 4px}
+  .sub{font-size:.82rem;color:var(--muted);margin:0 4px 10px}
+  .list{display:grid;gap:10px}
+  .svc{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+  .svc:active{transform:scale(.98)}
+  .svc:hover{border-color:var(--teal)}
+  .svc .ic{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:#eef6f6;border-radius:12px;flex:0 0 44px}
+  .svc .tx{flex:1;min-width:0}
+  .svc b{display:block;font-size:.98rem}
+  .svc small{display:block;color:var(--muted);font-size:.78rem}
+  .svc .pr{font-size:.8rem;font-weight:700;color:var(--teal);text-align:right;flex:0 0 auto;max-width:38%}
+  .pay{background:var(--card);border-radius:16px;padding:16px;margin-top:24px;border:1.5px dashed var(--gold)}
+  .pay .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.95rem}
+  .pay .row span:first-child{color:var(--muted)}
+  .copy{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+  .note{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .bonus{background:#fff7e8;border:1px solid #f6d9a6;border-radius:12px;padding:10px 12px;font-size:.84rem;margin-bottom:10px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+  footer a{color:var(--teal)}
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .backdrop.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:20px 18px 24px;max-height:92vh;overflow:auto;animation:up .2s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .sheet-head h3{font-size:1.15rem}
+  .sheet-price{font-size:.82rem;color:var(--muted);margin-bottom:6px;white-space:pre-line}
+  .x{border:none;background:#eee;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;flex:0 0 34px}
+  label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;cursor:pointer}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  input,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.95rem}
+  input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+  .stepper input{width:80px;text-align:center}
+  .est{margin-top:16px;background:#eef6f6;border-radius:12px;padding:12px;font-size:.92rem;display:flex;justify-content:space-between;align-items:center}
+  .est b{font-size:1.1rem;color:var(--navy)}
+  .go{margin-top:16px;width:100%;padding:15px;border:none;border-radius:14px;background:var(--wa);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .err{color:#c0392b;font-size:.85rem;margin-top:8px;display:none}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CDH</div>
+  <h1>CDH Digital Tech Hub</h1>
+  <p>Digital Services • Printing • Digital Skills Training</p>
+</header>
+
+<main>
+  <div class="intro">👋 <b>Tap any service</b>, fill the short form, and you'll go straight to our WhatsApp to send your work. Prices are shown on each service.</div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="sections"></div>
+
+  <div class="pay">
+    <h2 style="margin:0 0 8px">💳 Payment details</h2>
+    <div class="row"><span>Bank</span><b>Moniepoint</b></div>
+    <div class="row"><span>Account No.</span><b id="acct">6747820504</b></div>
+    <div class="row"><span>Name</span><b>CDH Digital Tech Hub</b></div>
+    <button class="copy" id="copyBtn">📋 Copy account number</button>
+    <p class="note">Send your payment receipt on WhatsApp to confirm your order. No receipt? Come and pay at our office before we start.</p>
+  </div>
+</main>
+
+<footer>CDH Digital Tech Hub · WhatsApp <a href="https://wa.me/2349134404581">0913 440 4581</a></footer>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h3 id="sheetTitle">Order</h3><button class="x" id="closeBtn" aria-label="Close">✕</button></div>
+    <p class="sheet-price" id="sheetPrice"></p>
+    <form id="form"></form>
+  </div>
+</div>
+
+<script>
+const WA = "2349134404581";
+const N = n => "₦" + Number(n).toLocaleString("en-NG");
+const SKILLS = ["Multilingual Typing","Document Formatting & Conversion","PowerPoint Design & Slides","Graphic Design","Video Editing & Creation","AI Video Creation"];
+const PURPOSE = ["School","Business","Seminar","Religious / Event","Personal","Other"];
+
+/* delivery: "fixed" not used – fee depends on location */
+const SERVICES = {
+  typing:{ic:"⌨️",name:"Typing & Document Preparation",short:"English, Hausa & Arabic",price:"From ₦150/page",
+    detail:"English & Hausa: ₦150/page\nArabic with Tashkeel: ₦250/page\nNo content? We source it: +₦100/page",
+    fields:[
+      {id:"what",label:"What do you want typed?",type:"chips",options:["Exam Questions","Project / Research","Book / Handout","Letter / Official Document","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"lang",label:"Language",type:"chips",options:["English","Hausa","Arabic (with Tashkeel)"],req:true},
+      {id:"content",label:"Do you have the content?",type:"chips",options:["Yes, I have it","No, source it for me (+₦100/page)"],req:true},
+      {id:"qty",label:"Number of pages (estimate)",type:"number",unit:"Pages"}],
+    est:s=>s.lang&&s.content?(+s.qty)*((s.lang.startsWith("Arabic")?250:150)+(s.content.startsWith("No")?100:0)):null},
+  convert:{ic:"🔄",name:"Document Formatting & Conversion",short:"Word↔PDF, PDF→image, text→image",price:"₦100/page",detail:"₦100 per page",
+    fields:[
+      {id:"what",label:"What do you need?",type:"chips",options:["Word → PDF","PDF → Word","PDF → Image","Text → Image","Formatting","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"qty",label:"Number of pages",type:"number",unit:"Pages"}],
+    est:s=>(+s.qty)*100},
+  slides:{ic:"📊",name:"PowerPoint & Presentation Slides",short:"School, business, seminars",price:"₦250/slide",detail:"₦250 per slide",
+    fields:[
+      {id:"what",label:"Purpose",type:"chips",options:PURPOSE,req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"topic",label:"Topic / title",type:"text",placeholder:"e.g. Seminar on Climate Change"},
+      {id:"qty",label:"Number of slides",type:"number",unit:"Slides"}],
+    est:s=>(+s.qty)*250},
+  design:{ic:"🎨",name:"Graphic Design",short:"English, Arabic & Hausa designs",price:"₦2,500–₦3,500",
+    detail:"Original design: ₦3,500\nFrom your sample: ₦2,500\nPrinting is charged separately",
+    fields:[
+      {id:"what",label:"What do you want designed?",type:"chips",options:["Certificate","ID Card","Flyer / Banner","School Badge","Registration Form","Report Sheet","Invitation Card","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"type",label:"Design type",type:"chips",options:["Original design (₦3,500)","From my sample (₦2,500)"],req:true},
+      {id:"lang",label:"Language",type:"chips",options:["English","Arabic","Hausa","Mixed"]},
+      {id:"printToo",label:"Print it too?",type:"chips",options:["Yes, print it","No, design only"],req:true},
+      {id:"qty",label:"Number of designs",type:"number",unit:"Designs"}],
+    est:s=>s.type?(+s.qty)*(s.type.startsWith("Original")?3500:2500):null},
+  video:{ic:"🎬",name:"Video Editing & Creation",short:"Educational, business, promo",price:"₦5,000+",
+    detail:"No script/content from you: ₦5,000 per 30 sec\nYou supply script/content: ₦5,000 per minute",
+    fields:[
+      {id:"what",label:"Purpose",type:"chips",options:["Educational","Business","Promotional","Event","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"script",label:"Do you have a script or video content?",type:"chips",options:["Yes, I'll supply it","No, create it for me"],req:true},
+      {id:"qty",label:"Video length (minutes)",type:"number",unit:"Minutes"}],
+    est:s=>s.script?(+s.qty)*(s.script.startsWith("Yes")?5000:10000):null},
+  ai:{ic:"🤖",name:"AI Video Creation",short:"Promo, educational, creative",price:"₦10,000+",
+    detail:"No script from you: ₦10,000 per 30 sec\nYou supply the script: ₦10,000 per minute",
+    fields:[
+      {id:"what",label:"Purpose",type:"chips",options:["Promotional","Educational","Creative","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"script",label:"Do you have a script?",type:"chips",options:["Yes, I'll supply it","No, write it for me"],req:true},
+      {id:"qty",label:"Video length (minutes)",type:"number",unit:"Minutes"}],
+    est:s=>s.script?(+s.qty)*(s.script.startsWith("Yes")?10000:20000):null},
+
+  bw:{ic:"🖨️",name:"A4 Black & White Printing",short:"Documents, projects, forms",price:"₦30/page",detail:"₦30 per page (printing only)",physical:true,
+    fields:[
+      {id:"what",label:"What do you want to print?",type:"chips",options:["Project","Exam Questions","Handout / Notes","Form / Document","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"qty",label:"Total pages (pages × copies)",type:"number",unit:"Pages"}],
+    est:s=>(+s.qty)*30},
+  colour:{ic:"🌈",name:"A4 Colour Printing",short:"Full colour pages",price:"₦200–₦300/page",detail:"10 pages and above: ₦200/page\nBelow 10 pages: ₦300/page",physical:true,
+    fields:[
+      {id:"what",label:"What do you want to print?",type:"chips",options:["Project","Flyer","Certificate","Pictures","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"qty",label:"Total pages",type:"number",unit:"Pages"}],
+    est:s=>(+s.qty)*((+s.qty)>=10?200:300)},
+  cards:{ic:"🪪",name:"Card Printing",short:"Certificates, invitations, gate passes",price:"Get a quote",detail:"Price depends on type and quantity",physical:true,
+    fields:[
+      {id:"what",label:"What do you want printed?",type:"chips",options:["Certificates","Invitation Cards","Gate Passes","Phone Charging Cards","Other"],req:true},
+      {id:"other",label:"Describe it",type:"text",showIf:{what:"Other"}},
+      {id:"design",label:"Do you have the design?",type:"chips",options:["Yes, I have it","No, design it for me"],req:true},
+      {id:"qty",label:"Quantity",type:"number",unit:"Quantity"}]},
+  flyers:{ic:"📢",name:"Flyers & Banners",short:"Any size",price:"Get a quote",detail:"Price depends on type, size and quantity",physical:true,
+    fields:[
+      {id:"what",label:"What do you need?",type:"chips",options:["Flyers","Banner","Both"],req:true},
+      {id:"size",label:"Size",type:"text",placeholder:"e.g. A5 flyer, 6ft × 3ft banner"},
+      {id:"design",label:"Do you have the design?",type:"chips",options:["Yes, I have it","No, design it for me"],req:true},
+      {id:"qty",label:"Quantity",type:"number",unit:"Quantity"}]},
+  badges:{ic:"🎖️",name:"School Badges",short:"Printed school badges",price:"₦250/badge",detail:"₦250 per badge",physical:true,
+    fields:[
+      {id:"school",label:"School name",type:"text",req:true},
+      {id:"design",label:"Do you have the badge design?",type:"chips",options:["Yes, I have it","No, design it for me (+₦2,500–₦3,500)"],req:true},
+      {id:"qty",label:"Number of badges",type:"number",unit:"Badges"}],
+    est:s=>(+s.qty)*250},
+
+  trainOnline:{ic:"💻",name:"Online Skills Training",short:"One-on-one, 3 sessions/week, 2–6 weeks",price:"₦10,000/skill",detail:"₦10,000 per skill · 2–6 weeks · 3 sessions a week\nBonus: AI tools training included",training:true,
+    fields:[{id:"skill",label:"Which skills? (tap to choose one or more)",type:"multi",options:SKILLS,req:true}],
+    est:s=>(s.skill||[]).length*10000},
+  trainPhysical:{ic:"🧑‍🏫",name:"In-Person Skills Training",short:"One-on-one, 3 sessions/week, 2–6 weeks",price:"₦15,000/skill",detail:"₦15,000 per skill · 2–6 weeks · 3 sessions a week\nBonus: AI tools training included",training:true,
+    fields:[{id:"skill",label:"Which skills? (tap to choose one or more)",type:"multi",options:SKILLS,req:true}],
+    est:s=>(s.skill||[]).length*15000},
+
+  onsitePrint:{ic:"🏢",name:"On-Site Printing Operator",short:"We operate your printers at your premises",price:"Get a quote",detail:"For schools & organisations with their own printing equipment.\nCharge depends on location, hours and duration.",onsite:true,
+    fields:[
+      {id:"org",label:"School / organisation name",type:"text",req:true},
+      {id:"loc",label:"Location",type:"text",req:true},
+      {id:"when",label:"When and how long?",type:"text",placeholder:"e.g. 3 days during exams, 8am–4pm"}]},
+  onsiteTrain:{ic:"🎓",name:"On-Site Skills Training",short:"Workshops at your premises",price:"Get a quote",detail:"Workshops for schools, companies and institutions.\nCharge depends on location, hours and duration.",onsite:true,
+    fields:[
+      {id:"org",label:"School / organisation name",type:"text",req:true},
+      {id:"loc",label:"Location",type:"text",req:true},
+      {id:"skill",label:"Skills of interest",type:"multi",options:SKILLS},
+      {id:"people",label:"Number of participants",type:"number",unit:"Participants"},
+      {id:"when",label:"Preferred dates / duration",type:"text"}]}
+};
+
+const SECTIONS = [
+  {id:"digital",tab:"💻 Digital Services",title:"Digital Services",sub:"Done online — send your work on WhatsApp",items:["typing","convert","slides","design","video","ai"]},
+  {id:"printing",tab:"🖨️ Printing",title:"Printing Services",sub:"Printing only — design and typing are charged separately",items:["bw","colour","cards","flyers","badges"]},
+  {id:"training",tab:"🎓 Training",title:"Digital Skills Training",sub:"Personalised one-on-one training",items:["trainOnline","trainPhysical"],bonus:true},
+  {id:"onsite",tab:"🏢 On-Site",title:"On-Site Services",sub:"For schools, organisations and companies",items:["onsitePrint","onsiteTrain"]}
+];
+
+const $ = s => document.querySelector(s);
+const tabs = $("#tabs"), secs = $("#sections");
+SECTIONS.forEach((sec,i) => {
+  const t = document.createElement("button"); t.className="tab"+(i?"":" on"); t.textContent=sec.tab;
+  t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");document.getElementById(sec.id).scrollIntoView({behavior:"smooth",block:"start"});};
+  tabs.appendChild(t);
+  const el = document.createElement("section"); el.id = sec.id; el.style.scrollMarginTop="60px";
+  el.innerHTML = `<h2>${sec.title}</h2><p class="sub">${sec.sub}</p>` + (sec.bonus?`<div class="bonus">🎁 <b>Bonus:</b> every skill includes practical training on using AI tools to boost your work.</div>`:"");
+  const list = document.createElement("div"); list.className="list";
+  sec.items.forEach(k => {
+    const s = SERVICES[k], b = document.createElement("button"); b.className="svc";
+    b.innerHTML = `<span class="ic">${s.ic}</span><span class="tx"><b>${s.name}</b><small>${s.short}</small></span><span class="pr">${s.price}</span>`;
+    b.onclick = () => openSheet(k); list.appendChild(b);
+  });
+  el.appendChild(list); secs.appendChild(el);
+});
+
+$("#copyBtn").onclick = async () => {
+  const n = $("#acct").textContent;
+  try { await navigator.clipboard.writeText(n); } catch { const t=document.createElement("textarea"); t.value=n; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  $("#copyBtn").textContent="✅ Copied!"; setTimeout(()=>$("#copyBtn").textContent="📋 Copy account number",1800);
+};
+
+let cur=null, state={};
+const backdrop=$("#backdrop"), form=$("#form");
+$("#closeBtn").onclick=closeSheet;
+backdrop.onclick=e=>{if(e.target===backdrop)closeSheet();};
+
+function common(svc){
+  const f=[{id:"name",label:svc.onsite?"Contact person":"Your name",type:"text",req:true}];
+  if (svc.training) f.push({id:"when",label:"Preferred days / time",type:"text",placeholder:"e.g. Mon, Wed, Fri evenings"});
+  if (svc.physical){
+    f.push({id:"collect",label:"How do you want to get it?",type:"chips",options:["I'll pick up","Deliver to me"],req:true});
+    f.push({id:"location",label:"Delivery location / meeting point",type:"text",placeholder:"Delivery fee depends on location",showIf:{collect:"Deliver to me"},req:true});
+  }
+  f.push({id:"extra",label:"Anything else? (optional)",type:"textarea",placeholder:"e.g. deadline, special instructions"});
+  return f;
+}
+const allFields = () => [...SERVICES[cur].fields, ...common(SERVICES[cur])];
+const visible = f => !f.showIf || Object.entries(f.showIf).every(([k,v])=>state[k]===v);
+
+function openSheet(k){
+  cur=k; state={}; const s=SERVICES[k];
+  allFields().forEach(f=>{ if(f.type==="number") state[f.id]="1"; if(f.type==="multi") state[f.id]=[]; });
+  $("#sheetTitle").textContent = s.ic+" "+s.name;
+  $("#sheetPrice").textContent = s.detail;
+  render(); backdrop.classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeSheet(){ backdrop.classList.remove("open"); document.body.style.overflow=""; }
+
+function updateEst(){
+  const el=$("#est"); if(!el) return;
+  const fn=SERVICES[cur].est; const v=fn?fn(state):null;
+  el.innerHTML = (v!=null && !isNaN(v) && v>0) ? `<span>Estimated cost</span><b>${N(v)}</b>` : `<span>Cost</span><b style="font-size:.95rem">${fn?"Choose options above":"We'll send a quote"}</b>`;
+}
+
+function render(){
+  form.innerHTML="";
+  allFields().forEach(f=>{
+    const w=document.createElement("div"); if(!visible(f)) w.className="hidden";
+    const l=document.createElement("label"); l.textContent=f.label; w.appendChild(l);
+    if(f.type==="chips"||f.type==="multi"){
+      const c=document.createElement("div"); c.className="chips";
+      f.options.forEach(o=>{
+        const b=document.createElement("button"); b.type="button"; b.textContent=o;
+        const on = f.type==="multi" ? (state[f.id]||[]).includes(o) : state[f.id]===o;
+        b.className="chip"+(on?" on":"");
+        b.onclick=()=>{
+          if(f.type==="multi"){ const a=state[f.id]||[]; state[f.id]=a.includes(o)?a.filter(x=>x!==o):[...a,o]; }
+          else state[f.id]=o;
+          render();
+        };
+        c.appendChild(b);
+      });
+      w.appendChild(c);
+    } else if(f.type==="number"){
+      const s=document.createElement("div"); s.className="stepper";
+      const m=Object.assign(document.createElement("button"),{type:"button",textContent:"−"});
+      const i=Object.assign(document.createElement("input"),{type:"number",min:1,value:state[f.id]||1,inputMode:"numeric"});
+      const p=Object.assign(document.createElement("button"),{type:"button",textContent:"+"});
+      const set=v=>{i.value=v;state[f.id]=String(v);updateEst();};
+      m.onclick=()=>set(Math.max(1,(+i.value||1)-1)); p.onclick=()=>set((+i.value||0)+1);
+      i.oninput=()=>{state[f.id]=i.value;updateEst();};
+      s.append(m,i,p); w.appendChild(s);
+    } else {
+      const el=document.createElement(f.type==="textarea"?"textarea":"input");
+      if(f.type==="textarea") el.rows=2;
+      el.placeholder=f.placeholder||""; el.value=state[f.id]||"";
+      el.oninput=()=>state[f.id]=el.value; w.appendChild(el);
+    }
+    form.appendChild(w);
+  });
+  const est=document.createElement("div"); est.className="est"; est.id="est"; form.appendChild(est);
+  const err=document.createElement("p"); err.className="err"; err.id="err"; form.appendChild(err);
+  const go=document.createElement("button"); go.type="submit"; go.className="go";
+  go.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> Continue on WhatsApp';
+  form.appendChild(go);
+  updateEst();
+}
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const svc=SERVICES[cur], fields=allFields().filter(visible);
+  const miss=fields.find(f=>f.req && (Array.isArray(state[f.id]) ? !state[f.id].length : !(state[f.id]||"").toString().trim()));
+  if(miss){ const er=$("#err"); er.textContent="Please fill: "+miss.label; er.style.display="block"; return; }
+
+  const lines=["🧾 *WEB ORDER – CDH Digital Tech Hub*","","*Service:* "+svc.name];
+  fields.forEach(f=>{
+    if(["name","collect","location","extra","other"].includes(f.id)) return;
+    let v=state[f.id]; if(Array.isArray(v)) v=v.join(", ");
+    if(f.id==="what" && v==="Other" && state.other) v=state.other;
+    if(v) lines.push("*"+(f.unit||f.label.replace(/\?.*$/,"").replace(/\s*\(.*\)$/,""))+":* "+v);
+  });
+  const fn=svc.est, v=fn?fn(state):null;
+  if(v>0) lines.push("*Estimated cost:* "+N(v));
+  lines.push("*Name:* "+state.name.trim());
+  if(svc.physical){
+    if(state.collect==="Deliver to me"){ lines.push("*Delivery:* Yes (fee depends on location)"); lines.push("*Location:* "+state.location.trim()); }
+    else lines.push("*Delivery:* No, I'll pick up");
+  }
+  if((state.extra||"").trim()) lines.push("*Note:* "+state.extra.trim());
+  lines.push("", svc.training||svc.onsite ? "Please send me the next steps. 🙏" : "I'm attaching my file / details now. 📎");
+  window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
+});
+</script>
+</body>
+</html>
